@@ -1,11 +1,11 @@
-"""Navy dusk theme. Hero: one glass sphere per client industry, in two spaced rows, with 3D banking objects."""
+"""Emerald and gold theme. Hero: one glass sphere per client industry, in two spaced rows, with 3D banking objects."""
 import json
 import streamlit as st
 import streamlit.components.v1 as components
 
-BG, INK = "#0A2A5E", "#FFFFFF"
+BG, INK = "#0F3D33", "#FFFFFF"
 # Names kept because dashboard.py imports them.
-LIME, DEEP, GREY, CORAL = "#7FE0FF", "#3D8BFF", "#A9B7D6", "#FF6B6E"
+LIME, DEEP, GREY, CORAL = "#F5C451", "#3FBF93", "#A8BDB2", "#FF7A66"
 
 
 def money(v):
@@ -18,12 +18,12 @@ def money(v):
 def apply():
     st.markdown(f"""<style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap');
-.stApp {{background:linear-gradient(#071B40,{BG} 45%,#071B40);color:{INK}}}
+.stApp {{background:linear-gradient(#07221C,{BG} 45%,#07221C);color:{INK}}}
 .stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp label {{font-family:Manrope,sans-serif}}
 header[data-testid="stHeader"] {{background:transparent}}
-section[data-testid="stSidebar"] {{background:#071B40}}
+section[data-testid="stSidebar"] {{background:#07221C}}
 .kpis {{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:8px 0 24px}}
-.kpi {{padding:18px;border-radius:12px;background:#ffffff12;border:1px solid #7FE0FF33}}
+.kpi {{padding:18px;border-radius:12px;background:#ffffff12;border:1px solid #F5C45133}}
 .kpi span {{display:block;opacity:.8;font-size:14px}}
 .kpi b {{font:700 30px Manrope,sans-serif}}
 </style>""", unsafe_allow_html=True)
@@ -47,18 +47,18 @@ HERO = """
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Manrope,sans-serif;color:#fff;overflow:hidden}
-#w{border-radius:18px;overflow:hidden;background:linear-gradient(#06163A,#1B4F9C 70%,#06163A)}
+#w{border-radius:18px;overflow:hidden;background:linear-gradient(#051A15,#14584A 70%,#051A15)}
 #head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px 8px}
 #s{position:relative;height:560px;cursor:grab}
 canvas{display:block}
 h1{font:800 46px/1.15 Unbounded,sans-serif;margin:0 0 18px;color:#fff;
- text-shadow:1px 1px 0 #bfeeff,2px 2px 0 #7fe0ff,3px 3px 0 #55b8ff,4px 4px 0 #3d8bff,
- 5px 5px 0 #2a6fe0,6px 6px 0 #1d55b8,7px 7px 0 #123a78,8px 8px 0 #0a2a5e,12px 14px 18px #000a}
+ text-shadow:1px 1px 0 #FFEFC2,2px 2px 0 #8CF0C4,3px 3px 0 #E3AE3A,4px 4px 0 #C9952B,
+ 5px 5px 0 #A87A1F,6px 6px 0 #855F17,7px 7px 0 #0E4A3B,8px 8px 0 #0F3D33,12px 14px 18px #000a}
 #head p{margin:0;font-size:13px;line-height:1.6;opacity:.85;max-width:420px}
-#info{padding:14px 18px;border-radius:14px;background:#06163Acc;font-size:13px;min-width:240px}
+#info{padding:14px 18px;border-radius:14px;background:#051A15cc;font-size:13px;min-width:240px}
 #info b{display:block;font-size:24px}
 .l{position:absolute;transform:translate(-50%,-100%);font-size:12px;text-align:center;line-height:1.3;
- pointer-events:none;text-shadow:0 1px 6px #06163A;white-space:nowrap}
+ pointer-events:none;text-shadow:0 1px 6px #051A15;white-space:nowrap}
 @media(max-width:700px){.l,#head p{display:none}h1{font-size:26px}}
 </style>
 <div id="w"><div id="head"><div><h1>Client<br>profitability</h1>
@@ -77,13 +77,13 @@ R.setPixelRatio(Math.min(devicePixelRatio,2)); el.prepend(R.domElement);
 // Painted sky, used for the reflections on the glass
 const c=document.createElement('canvas');c.width=512;c.height=256;
 const g=c.getContext('2d'), sky=g.createLinearGradient(0,0,0,256);
-[[0,'#06163A'],[.35,'#2D6CCB'],[.5,'#FFE3E8'],[.55,'#F2A9BC'],[1,'#06163A']].forEach(s=>sky.addColorStop(...s));
+[[0,'#051A15'],[.35,'#2E8B6E'],[.5,'#FFF1CF'],[.55,'#D9B25F'],[1,'#051A15']].forEach(s=>sky.addColorStop(...s));
 g.fillStyle=sky;g.fillRect(0,0,512,256);g.fillStyle='#fff';
 g.fillRect(70,40,60,45);g.fillRect(330,60,24,70);
 const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;
 const env=new THREE.PMREMGenerator(R).fromEquirectangular(tex).texture;
 
-const glass=new THREE.MeshPhysicalMaterial({color:0xcfe6ff,roughness:.03,metalness:.3,
+const glass=new THREE.MeshPhysicalMaterial({color:0xDDF5EA,roughness:.03,metalness:.3,
  clearcoat:1,transparent:true,opacity:.28,envMap:env,envMapIntensity:2.2,depthWrite:false});
 const liquid=col=>new THREE.MeshStandardMaterial({color:col,roughness:.15,metalness:.35,
  envMap:env,emissive:col,emissiveIntensity:.25,side:THREE.DoubleSide});
@@ -95,9 +95,9 @@ D.forEach((d,i)=>{
  const back=i<top_n, count=back?top_n:D.length-top_n, col=back?i:i-top_n;
  const r=.4+.45*Math.sqrt(d.r/max), b=new THREE.Group();
  const loss=d.m<0, fill=Math.min(.95,Math.max(.05,Math.abs(d.m)));
- const t=Math.acos(2*fill-1), m=liquid(loss?0xff6b6e:0x1f8fff), q=r*.93;
+ const t=Math.acos(2*fill-1), m=liquid(loss?0xff6b6e:0x1FAE7E), q=r*.93;
  b.add(new THREE.Mesh(new THREE.SphereGeometry(q,48,32,0,Math.PI*2,t,Math.PI-t),m));
- const top=new THREE.Mesh(new THREE.CircleGeometry(q*Math.sin(t),48),liquid(loss?0xffb3b5:0x7fe0ff));
+ const top=new THREE.Mesh(new THREE.CircleGeometry(q*Math.sin(t),48),liquid(loss?0xffb3b5:0x8CF0C4));
  top.rotation.x=-Math.PI/2;top.position.y=q*Math.cos(t);b.add(top);
  const shell=new THREE.Mesh(new THREE.SphereGeometry(r,64,48),glass);b.add(shell);
  b.position.set((col-(count-1)/2)*GAP,back?3.9:1.3,0);set.add(b);
@@ -109,7 +109,7 @@ D.forEach((d,i)=>{
 
 // Banking objects: bank building, globe, coin stacks, payment card
 const metal=(col,o={})=>new THREE.MeshStandardMaterial({color:col,roughness:.25,metalness:.6,envMap:env,...o});
-const white=metal(0xe8f2ff,{metalness:.2}), gold=metal(0xf5c451), blue=metal(0x1f8fff);
+const white=metal(0xF4EFE2,{metalness:.2}), gold=metal(0xf5c451), blue=metal(0x1FAE7E);
 function put(parent,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);return o}
 const prop=(x,y)=>{const p=new THREE.Group();p.position.set(x,y,0);set.add(p);return p};
 
@@ -121,8 +121,8 @@ put(bank,new THREE.CylinderGeometry(0,1.05,.55,4),blue,0,1.44).rotation.y=Math.P
 bank.rotation.y=.35;
 
 const globe=prop(-side,3.9);
-put(globe,new THREE.SphereGeometry(.7,32,24),metal(0x123a78));
-put(globe,new THREE.SphereGeometry(.72,18,12),new THREE.MeshBasicMaterial({color:0x7fe0ff,wireframe:true}));
+put(globe,new THREE.SphereGeometry(.7,32,24),metal(0x0E4A3B));
+put(globe,new THREE.SphereGeometry(.72,18,12),new THREE.MeshBasicMaterial({color:0x8CF0C4,wireframe:true}));
 put(globe,new THREE.TorusGeometry(.98,.025,8,80),gold).rotation.x=1.25;
 
 const coins=prop(side,.3);
@@ -135,7 +135,7 @@ put(card,new THREE.BoxGeometry(.28,.22,.03),gold,-.45,.08,.05);
 [-.45,-.1,.25,.6].forEach(x=>put(card,new THREE.BoxGeometry(.24,.07,.02),white,x-.05,-.22,.05));
 card.rotation.set(-.1,-.45,.12);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x0a2a5e,.8));
+scene.add(new THREE.HemisphereLight(0xffffff,0x0F3D33,.8));
 const sun=new THREE.DirectionalLight(0xffd9df,.9);sun.position.set(-4,6,5);scene.add(sun);
 
 function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;

@@ -5,7 +5,7 @@ import streamlit.components.v1 as components
 
 BG, INK = "#0A1024", "#EEF0FA"
 # Names kept because dashboard.py imports them.
-LIME, DEEP, GREY, CORAL = "#FFC857", "#5BC0EB", "#8C86B8", "#FF5D73"
+LIME, DEEP, GREY, CORAL = "#7C9CFF", "#5BC0EB", "#8C86B8", "#FF5D73"
 
 
 def money(v):
@@ -51,7 +51,7 @@ body{margin:0;font-family:Sora,sans-serif;color:#EEF0FA;overflow:hidden}
  background:radial-gradient(900px 500px at 55% 45%,#202B5C,#0A1024 75%)}
 canvas{display:block}
 h1{position:absolute;left:32px;top:24px;margin:0;font:400 52px/1.1 'Abril Fatface',serif;pointer-events:none}
-h1 span{display:block;font:400 1.1em/1.2 Satisfy,cursive;color:#FFC857}
+h1 span{display:block;font:400 1.1em/1.2 Satisfy,cursive;color:#7C9CFF}
 #note{position:absolute;left:32px;top:168px;max-width:300px;font-size:13px;line-height:1.7;opacity:.75;pointer-events:none}
 #tip{position:absolute;right:32px;top:28px;text-align:right;font-size:13px;line-height:1.7;pointer-events:none}
 #tip b{display:block;font:400 32px 'Abril Fatface',serif}
@@ -66,7 +66,7 @@ button[aria-pressed=true]{background:#EEF0FA;color:#0A1024}
 <script>
 const D=__DATA__,el=document.getElementById('s'),N=D.length;
 const tip=document.getElementById('tip'),note=document.getElementById('note'),nav=el.querySelector('nav');
-const COL={'High Value':'#FFC857','Mid Value':'#5BC0EB','Low Value':'#8C86B8','Unprofitable':'#FF5D73'};
+const COL={'High Value':'#7C9CFF','Mid Value':'#5BC0EB','Low Value':'#8C86B8','Unprofitable':'#FF5D73'};
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100),R=new THREE.WebGLRenderer({antialias:true,alpha:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));el.prepend(R.domElement);
 const world=new THREE.Group();scene.add(world);

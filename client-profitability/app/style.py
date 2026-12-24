@@ -1,4 +1,4 @@
-"""Navy dusk theme. Hero: one glass sphere per client industry, floating on still water."""
+"""Navy dusk theme. Hero: one glass sphere per client industry, in two spaced rows, with 3D banking objects."""
 import json
 import streamlit as st
 import streamlit.components.v1 as components
@@ -40,29 +40,31 @@ def hero(view):
              "m": float(x.profit / x.revenue) if x.revenue else 0,
              "rm": money(x.revenue), "cm": money(x.cost), "pm": money(x.profit)}
             for t, x in g.iterrows()]
-    components.html(HERO.replace("__DATA__", json.dumps(data)), height=600)
+    components.html(HERO.replace("__DATA__", json.dumps(data)), height=760)
 
 
 HERO = """
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Manrope,sans-serif;color:#fff;overflow:hidden}
-#s{position:relative;height:600px;border-radius:18px;overflow:hidden;cursor:grab;
- background:linear-gradient(#06163A 0%,#1B4F9C 38%,#8FB8F0 58%,#F2B8C6 66%,#123A78 66.5%,#06163A 100%)}
+#w{border-radius:18px;overflow:hidden;background:linear-gradient(#06163A,#1B4F9C 70%,#06163A)}
+#head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px 8px}
+#s{position:relative;height:560px;cursor:grab}
 canvas{display:block}
-#title{position:absolute;left:32px;bottom:24px;pointer-events:none}
-h1{font-weight:300;font-size:44px;line-height:1.05;margin:0 0 8px}
-#title p{margin:0;font-size:13px;line-height:1.6;opacity:.85;max-width:420px}
-#info{position:absolute;right:20px;top:20px;padding:14px 18px;border-radius:14px;background:#06163Acc;font-size:13px}
+h1{font:800 46px/1.15 Unbounded,sans-serif;margin:0 0 18px;color:#fff;
+ text-shadow:1px 1px 0 #bfeeff,2px 2px 0 #7fe0ff,3px 3px 0 #55b8ff,4px 4px 0 #3d8bff,
+ 5px 5px 0 #2a6fe0,6px 6px 0 #1d55b8,7px 7px 0 #123a78,8px 8px 0 #0a2a5e,12px 14px 18px #000a}
+#head p{margin:0;font-size:13px;line-height:1.6;opacity:.85;max-width:420px}
+#info{padding:14px 18px;border-radius:14px;background:#06163Acc;font-size:13px;min-width:240px}
 #info b{display:block;font-size:24px}
 .l{position:absolute;transform:translate(-50%,-100%);font-size:12px;text-align:center;line-height:1.3;
  pointer-events:none;text-shadow:0 1px 6px #06163A;white-space:nowrap}
-@media(max-width:700px){.l,#title p{display:none}h1{font-size:28px}}
+@media(max-width:700px){.l,#head p{display:none}h1{font-size:26px}}
 </style>
-<div id="s"><div id="title"><h1>Client<br>profitability</h1>
-<p>Each sphere is an industry. Size is revenue, the liquid is the share kept as profit.
+<div id="w"><div id="head"><div><h1>Client<br>profitability</h1>
+<p>Each sphere is an industry. Size is revenue, the liquid is the profit margin.<br>
 Synthetic data, twelve months to 30 November 2026, USD. Hover for figures, drag to turn.</p></div>
-<div id="info"></div></div>
+<div id="info"></div></div><div id="s"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const D=__DATA__, el=document.getElementById('s'), info=document.getElementById('info');
@@ -87,36 +89,59 @@ const liquid=col=>new THREE.MeshStandardMaterial({color:col,roughness:.15,metaln
  envMap:env,emissive:col,emissiveIntensity:.25,side:THREE.DoubleSide});
 
 const set=new THREE.Group();scene.add(set);
-const max=Math.max(1,...D.map(d=>d.r)), balls=[];
+const max=Math.max(1,...D.map(d=>d.r)), balls=[], top_n=Math.ceil(D.length/2), GAP=2.4,
+      side=(top_n-1)/2*GAP+2.2;
 D.forEach((d,i)=>{
- // largest in the middle, the rest alternate left and right
- const slot=i?(i%2?1:-1)*Math.ceil(i/2):0;
- const r=.32+.58*Math.sqrt(d.r/max), b=new THREE.Group();
+ const back=i<top_n, count=back?top_n:D.length-top_n, col=back?i:i-top_n;
+ const r=.4+.45*Math.sqrt(d.r/max), b=new THREE.Group();
  const loss=d.m<0, fill=Math.min(.95,Math.max(.05,Math.abs(d.m)));
  const t=Math.acos(2*fill-1), m=liquid(loss?0xff6b6e:0x1f8fff), q=r*.93;
  b.add(new THREE.Mesh(new THREE.SphereGeometry(q,48,32,0,Math.PI*2,t,Math.PI-t),m));
  const top=new THREE.Mesh(new THREE.CircleGeometry(q*Math.sin(t),48),liquid(loss?0xffb3b5:0x7fe0ff));
  top.rotation.x=-Math.PI/2;top.position.y=q*Math.cos(t);b.add(top);
  const shell=new THREE.Mesh(new THREE.SphereGeometry(r,64,48),glass);b.add(shell);
- b.position.set(slot*1.45,r+.35+(i%3)*.3,i%2?-1:.4);
- const mirror=b.clone();mirror.scale.y=-1;set.add(b,mirror);
+ b.position.set((col-(count-1)/2)*GAP,back?3.9:1.3,0);set.add(b);
  const tag=document.createElement('div');tag.className='l';
  tag.innerHTML=`${d.t}<br>${Math.round(d.m*100)}% margin`;el.appendChild(tag);
  shell.userData={d,b};
- balls.push({b,mirror,shell,tag,r,y:b.position.y});
+ balls.push({b,shell,tag,r,y:b.position.y});
 });
 
-const water=new THREE.Mesh(new THREE.PlaneGeometry(80,30),
- new THREE.MeshBasicMaterial({color:0x123a78,transparent:true,opacity:.55,depthWrite:false}));
-water.rotation.x=-Math.PI/2;water.renderOrder=1;scene.add(water);
-balls.forEach(o=>o.b.traverse(x=>x.renderOrder=2));
+// Banking objects: bank building, globe, coin stacks, payment card
+const metal=(col,o={})=>new THREE.MeshStandardMaterial({color:col,roughness:.25,metalness:.6,envMap:env,...o});
+const white=metal(0xe8f2ff,{metalness:.2}), gold=metal(0xf5c451), blue=metal(0x1f8fff);
+function put(parent,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);return o}
+const prop=(x,y)=>{const p=new THREE.Group();p.position.set(x,y,0);set.add(p);return p};
+
+const bank=prop(-side,.3);
+put(bank,new THREE.BoxGeometry(1.7,.18,.9),white);
+[-.62,-.21,.21,.62].forEach(x=>put(bank,new THREE.CylinderGeometry(.1,.1,.9,24),white,x,.54,.2));
+put(bank,new THREE.BoxGeometry(1.6,.18,.85),white,0,1.08);
+put(bank,new THREE.CylinderGeometry(0,1.05,.55,4),blue,0,1.44).rotation.y=Math.PI/4;
+bank.rotation.y=.35;
+
+const globe=prop(-side,3.9);
+put(globe,new THREE.SphereGeometry(.7,32,24),metal(0x123a78));
+put(globe,new THREE.SphereGeometry(.72,18,12),new THREE.MeshBasicMaterial({color:0x7fe0ff,wireframe:true}));
+put(globe,new THREE.TorusGeometry(.98,.025,8,80),gold).rotation.x=1.25;
+
+const coins=prop(side,.3);
+[[-.5,4],[.05,7],[.6,10]].forEach(([x,n])=>{
+ for(let k=0;k<n;k++)put(coins,new THREE.CylinderGeometry(.26,.26,.1,32),gold,x,k*.125,0)});
+
+const card=prop(side,3.9);
+put(card,new THREE.BoxGeometry(1.6,1,.07),blue);
+put(card,new THREE.BoxGeometry(.28,.22,.03),gold,-.45,.08,.05);
+[-.45,-.1,.25,.6].forEach(x=>put(card,new THREE.BoxGeometry(.24,.07,.02),white,x-.05,-.22,.05));
+card.rotation.set(-.1,-.45,.12);
+
 scene.add(new THREE.HemisphereLight(0xffffff,0x0a2a5e,.8));
 const sun=new THREE.DirectionalLight(0xffd9df,.9);sun.position.set(-4,6,5);scene.add(sun);
 
 function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;
- const half=Math.ceil((D.length-1)/2)*1.45+1.1;
- const dist=Math.max(9,half/(Math.tan(Math.PI/12)*cam.aspect));
- cam.position.set(0,dist*.2,dist);cam.lookAt(0,.45,0);cam.updateProjectionMatrix()}
+  const half=side+1.3, tan=Math.tan(Math.PI/12);
+ const dist=Math.max(half/(tan*cam.aspect),3.2/tan);
+ cam.position.set(0,3.6,dist);cam.lookAt(0,2.6,0);cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 
 const ray=new THREE.Raycaster(), pt=new THREE.Vector2();
@@ -131,10 +156,11 @@ el.onpointermove=e=>{
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches, v=new THREE.Vector3();
 function loop(ms){
- set.rotation.y=turn;
+ set.rotation.y=turn*.5;
+ if(!still){globe.rotation.y=ms/4000;card.position.y=3.9+Math.sin(ms/1300)*.08}
  balls.forEach((o,i)=>{
   const y=o.y+(still?0:Math.sin(ms/1100+i*1.7)*.08), k=o.shell===hot?1.1:1;
-  o.b.position.y=y;o.mirror.position.y=-y;o.b.scale.setScalar(k);o.mirror.scale.set(k,-k,k);
+  o.b.position.y=y;o.b.scale.setScalar(k);
  });
  R.render(scene,cam);
  balls.forEach(o=>{o.b.getWorldPosition(v);v.y+=o.r+.08;v.project(cam);

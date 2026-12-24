@@ -1,106 +1,98 @@
-"""Warm editorial look: taupe light, heavy serif headlines, a rotatable-feeling 3D hero."""
-import base64
+"""Slate-blue theme with one 3D office tower per client industry."""
 import json
-import math
-from pathlib import Path
-
 import streamlit as st
+import streamlit.components.v1 as components
 
-# LIME is the main accent (kept as a name so dashboard.py needs no change)
-LIME, CORAL, GREY, DEEP = "#D9B99B", "#C8664F", "#7D6F64", "#8C6A50"
-FONTS = Path(__file__).parent / "fonts"
+BG, INK = "#565A7A", "#FFFFFF"
+LIME, DEEP, GREY, CORAL = "#F4EAD5", "#BFC3E6", "#9599B8", "#17182A"
 
-def face(name, file, style="normal"):
-    data = base64.b64encode((FONTS / file).read_bytes()).decode()
-    return (f"@font-face{{font-family:'{name}';font-style:{style};"
-            f"src:url(data:font/woff2;base64,{data}) format('woff2');}}")
-
-def faces():
-    return (face("Abril", "abril-fatface-latin-400-normal.woff2")
-            + face("Instrument", "instrument-serif-latin-400-italic.woff2", "italic")
-            + face("Figtree", "figtree-latin-wght-normal.woff2"))
-
-CSS = """
-.stApp {background: linear-gradient(115deg, transparent 38%, rgba(255,226,196,.09) 48%, transparent 60%),
-        radial-gradient(900px 600px at 85% 0%, #5A483B, transparent 70%), #1C1714;}
-header[data-testid="stHeader"] {background: transparent;}
-.block-container {max-width: 1280px; padding-top: 3.5rem;}
-.stApp p, .stApp label, [role="tab"] {font-family: 'Figtree', sans-serif;}
-.stApp h1, .stApp h2, .stApp h3, .kpi b {font-family: 'Abril', serif !important; font-weight: 400 !important;}
-.hero h1 {font-size: clamp(2.8rem, 5.4vw, 4.8rem); line-height: 1.02; padding: 3rem 0 0;}
-.hero em {display: block; font: italic 400 1.1em 'Instrument', serif; color: #E6CDB5;}
-.hero p {color: #CBBBAD; max-width: 27rem; margin-top: 1.2rem; font-size: 1.08rem;}
-.kpis {display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem;
-       margin: 1rem 0 1.8rem; perspective: 900px;}
-.kpi {background: linear-gradient(160deg, rgba(255,240,225,.10), rgba(255,240,225,.03));
-      border: 1px solid rgba(255,230,205,.18); border-radius: 6px; padding: 1.1rem 1rem;
-      box-shadow: 0 18px 30px -16px rgba(0,0,0,.7); transition: transform .25s;}
-.kpi:hover {transform: rotateX(8deg) rotateY(-8deg) translateY(-6px);}
-.kpi span {color: #CBBBAD; font-size: .9rem;}
-.kpi b {display: block; font-size: 1.75rem; white-space: nowrap;}
-.kpi:nth-child(3) {background: #F3EDE6;}
-.kpi:nth-child(3) span, .kpi:nth-child(3) b {color: #1C1714;}
-[role="tablist"] {gap: .4rem; margin: 0 auto; width: fit-content; max-width: 100%;
-                  background: rgba(0,0,0,.25); border-radius: 999px; padding: .35rem;}
-[role="tab"] {border-radius: 999px; padding: .35rem 1.2rem !important;}
-[role="tab"][aria-selected="true"] {background: #F3EDE6;}
-[role="tab"][aria-selected="true"] p {color: #1C1714 !important; font-weight: 600;}
-.react-aria-SelectionIndicator, [data-baseweb="tab-highlight"], [data-baseweb="tab-border"] {display: none;}
-section[data-testid="stSidebar"] {background: #221C18;}
-.stDownloadButton button {background: #F3EDE6; color: #1C1714; border-radius: 999px;}
-@media (prefers-reduced-motion: reduce) {.kpi {transition: none;}}
-"""
-
-def apply():
-    st.markdown(f"<style>{faces()}{CSS}</style>", unsafe_allow_html=True)
-
-SCENE = """<style>__FACES__ body{margin:0;background:transparent;font-family:Figtree,sans-serif}
-canvas{width:100%;height:430px;cursor:grab;touch-action:pan-y}
-div{position:absolute;left:8px;bottom:8px;background:#F3EDE6;color:#1C1714;padding:8px 12px;font-size:12px}</style>
-<canvas></canvas><div>400 clients, mostly the largest. Drag to rotate.<br>Sand makes profit, terracotta loses it.</div>
-<script>
-const pts=__POINTS__, c=document.querySelector('canvas'), g=c.getContext('2d');
-let a=0, drag=null, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)}; c.onpointerup=()=>drag=null;
-c.onpointermove=e=>{if(drag!==null){a+=(e.clientX-drag)/150;drag=e.clientX}};
-function draw(){
-  const w=c.clientWidth,h=430,d=devicePixelRatio||1; c.width=w*d;c.height=h*d;g.scale(d,d);
-  const R=Math.min(w,h)*.4;
-  pts.map(([x,y,z,size,loss])=>{const X=x*Math.cos(a)-z*Math.sin(a), Z=x*Math.sin(a)+z*Math.cos(a), k=3/(3+Z);
-    return [w/2+X*R*k, h/2+y*R*k, Z, size*k, loss]}).sort((p,q)=>q[2]-p[2]).forEach(([X,Y,Z,r,loss])=>{
-    const s=g.createRadialGradient(X-r*.4,Y-r*.4,r*.1,X,Y,r);
-    s.addColorStop(0,loss?'#FFB49F':'#FFF4E6'); s.addColorStop(.55,loss?'#C8664F':'#D9B99B');
-    s.addColorStop(1,loss?'#4A1D14':'#4A3527'); g.fillStyle=s; g.globalAlpha=.55+.45*(1-Z)/2;
-    g.beginPath();g.arc(X,Y,r,0,7);g.fill()});
-  if(drag===null&&!still)a+=.003; requestAnimationFrame(draw)}
-draw();
-</script>"""
-
-def hero(clients):
-    """Headline beside a 3D globe of the 260 highest-revenue and 140 random clients."""
-    top = clients.nlargest(260, "revenue")
-    s = clients.drop(top.index).sample(min(140, len(clients) - len(top)), random_state=1)
-    shown = clients.loc[top.index.append(s.index)]
-    biggest, n, pts = shown.revenue.max(), len(shown), []
-    for i, row in enumerate(shown.sample(frac=1, random_state=2).itertuples()):
-        y = 1 - 2 * (i + .5) / n                       # even spread over a sphere
-        ring, turn = (1 - y * y) ** .5, i * 2.39996
-        pts.append([round(ring * math.cos(turn), 3), round(y, 3),
-                    round(ring * math.sin(turn), 3),
-                    round(4 + 15 * (row.revenue / biggest) ** .5, 1), int(row.profit < 0)])
-    left, right = st.columns([1.1, 1])
-    left.markdown('<div class="hero"><h1>Client<em>Proportion</em></h1><p>Which corporate relationships earn '
-                  'more than they cost to serve. Synthetic data, twelve months to 30 November 2026, in USD.</p></div>',
-                  unsafe_allow_html=True)
-    with right:
-        st.iframe(SCENE.replace("__FACES__", faces()).replace("__POINTS__", json.dumps(pts)), height=440)
 
 def money(v):
     sign, v = "-" if v < 0 else "", abs(v)
-    if v >= 1e6: return f"{sign}${v/1e6:,.2f}M"
-    if v >= 1e3: return f"{sign}${v/1e3:,.1f}K"
-    return f"{sign}${v:,.0f}"
+    if v >= 1e6:
+        return f"{sign}${v/1e6:,.2f}M"
+    return f"{sign}${v/1e3:,.1f}K" if v >= 1e3 else f"{sign}${v:,.0f}"
+
+
+def apply():
+    st.markdown(f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap');
+.stApp {{background:linear-gradient(#4A4E6E,{BG} 40%,#4A4E6E);color:{INK}}}
+.stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp label {{font-family:Manrope,sans-serif}}
+header[data-testid="stHeader"] {{background:transparent}}
+section[data-testid="stSidebar"] {{background:#3E415E}}
+.kpis {{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:8px 0 24px}}
+.kpi {{padding:18px;border-radius:12px;background:#ffffff17;border:1px solid #ffffff30}}
+.kpi span {{display:block;opacity:.8;font-size:14px}}
+.kpi b {{font:700 30px Manrope,sans-serif}}
+</style>""", unsafe_allow_html=True)
+
 
 def kpis(items):
-    cards = "".join(f'<div class="kpi"><span>{label}</span><b>{value}</b></div>' for label, value in items)
+    cards = "".join(f'<div class="kpi"><span>{a}</span><b>{b}</b></div>' for a, b in items)
     st.markdown(f'<div class="kpis">{cards}</div>', unsafe_allow_html=True)
+
+
+def hero(view):
+    g = view.groupby("industry")[["revenue", "cost", "profit"]].sum().sort_values("revenue", ascending=False)
+    data = [{"t": t, "r": float(x.revenue), "c": float(x.cost), "rm": money(x.revenue),
+             "cm": money(x.cost), "pm": money(x.profit)} for t, x in g.iterrows()]
+    components.html(HERO.replace("__DATA__", json.dumps(data)), height=540)
+
+
+HERO = """
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Manrope,sans-serif;color:#fff;background:#565A7A;border-radius:18px;overflow:hidden}
+#w{display:flex;flex-wrap:wrap;height:540px}
+#txt{flex:1 1 260px;padding:40px 32px}
+h1{font-weight:300;font-size:46px;line-height:1.05;margin:0 0 14px}
+p{line-height:1.6;opacity:.85;margin:0 0 20px}
+.c{display:inline-block;width:42%;margin:0 6px 8px 0;padding:10px 12px;border-radius:10px;background:#ffffff1c;font-size:13px}
+.c b{display:block;font-size:18px}
+#s{flex:2 1 340px;height:540px;cursor:grab}
+@media(max-width:640px){#w{height:auto}#txt{padding:20px}h1{font-size:30px}p{display:none}#s{height:260px}}
+</style>
+<div id="w"><div id="txt"><h1>Client<br>proportion</h1>
+<p>Which corporate relationships earn more than they cost to serve. Synthetic data, twelve months to 30 November 2026, in USD.</p>
+<div id="info" class="c" style="width:85%"></div><p style="font-size:12px">Each tower is an industry. Height is revenue, dark floors are service cost, ivory floors are profit. Hover for figures, drag to rotate.</p></div><div id="s"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D=__DATA__, el=document.getElementById('s');
+const info=document.getElementById('info');
+const show=d=>info.innerHTML=d?`${d.t}<b>Profit ${d.pm}</b>Revenue ${d.rm}, cost ${d.cm}`:'';
+show(D[0]);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,100),
+      R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(devicePixelRatio); R.shadowMap.enabled=true; el.appendChild(R.domElement);
+const mat=(c,r=.35)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.15});
+function add(g,m,x,y,z,p=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+add(new THREE.PlaneGeometry(40,40),mat(0x3F4370,.3),0,-.6,0).rotation.x=-Math.PI/2;
+const set=new THREE.Group();scene.add(set);
+const max=Math.max(1,...D.map(d=>Math.max(d.r,d.c))), cols=Math.ceil(D.length/2), towers=[];
+const ivory=mat(0xF4EAD5), dark=mat(0x17182A), loss=mat(0xC8664F), gap=mat(0x8C90B4);
+D.forEach((d,i)=>{
+ const x=(i%cols-(cols-1)/2)*1.05, z=i<cols?-.55:.7;
+ const n=Math.max(1,Math.round(Math.max(d.r,d.c)/max*14));
+ const paid=Math.round(n*Math.min(d.r,d.c)/Math.max(d.r,d.c,1));
+ for(let f=0;f<n;f++){
+  const m=f<paid?dark:(d.r>=d.c?ivory:loss);
+  const o=add(new THREE.BoxGeometry(.68,.15,.68),m,x,-.52+f*.185,z,set);
+  add(new THREE.BoxGeometry(.6,.035,.6),gap,x,-.427+f*.185,z,set);
+  o.userData=d;towers.push(o);
+ }
+});
+const ray=new THREE.Raycaster(), pt=new THREE.Vector2();
+el.addEventListener('pointermove',e=>{const q=el.getBoundingClientRect();
+ pt.set((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2);
+ ray.setFromCamera(pt,cam);const hit=ray.intersectObjects(towers)[0];if(hit)show(hit.object.userData)});
+scene.add(new THREE.HemisphereLight(0xffffff,0x33355a,.75));
+const sun=new THREE.DirectionalLight(0xfff1dd,.8);sun.position.set(-4,6,5);sun.castShadow=true;scene.add(sun);
+function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;
+ const k=Math.max(1,1.15/cam.aspect);cam.position.set(4*k,4*k,8*k);cam.lookAt(0,.7,0);cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let last=null;el.onpointerdown=e=>last=e.clientX;onpointerup=()=>last=null;
+el.onpointermove=e=>{if(last!==null){set.rotation.y+=(e.clientX-last)*.008;last=e.clientX}};
+(function loop(){R.render(scene,cam);requestAnimationFrame(loop)})();
+</script>
+"""

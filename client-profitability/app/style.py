@@ -17,16 +17,17 @@ def money(v):
 
 def apply():
     st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Satisfy&family=Sora:wght@300;500;700&display=swap');
 .stApp {{background:{BG};color:{INK}}}
-.stApp h1,.stApp h2,.stApp h3,.stApp p,.stApp label {{font-family:Sora,sans-serif;color:{INK}}}
+.stApp p,.stApp label {{font-family:Sora,sans-serif;color:{INK}}}
+.stApp h1,.stApp h2,.stApp h3 {{font-family:'Abril Fatface',serif;font-weight:400;color:{INK}}}
 header[data-testid="stHeader"] {{background:transparent}}
 section[data-testid="stSidebar"] {{background:#111935}}
 .block-container {{max-width:1320px}}
 .kpis {{display:flex;flex-wrap:wrap;margin:14px 0 26px;border-block:1px solid #8C86B855}}
 .kpi {{flex:1;min-width:150px;padding:18px 8px}}
 .kpi span {{display:block;font-size:13px;opacity:.7}}
-.kpi b {{font:300 32px Sora,sans-serif}}
+.kpi b {{font:400 34px 'Abril Fatface',serif}}
 </style>""", unsafe_allow_html=True)
 
 
@@ -43,23 +44,24 @@ def hero(view):
 
 
 HERO = """
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Satisfy&family=Sora:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Sora,sans-serif;color:#EEF0FA;overflow:hidden}
 #s{position:relative;height:720px;cursor:grab;touch-action:pan-y;border-radius:8px;overflow:hidden;
  background:radial-gradient(900px 500px at 55% 45%,#202B5C,#0A1024 75%)}
 canvas{display:block}
-h1{position:absolute;left:32px;top:24px;margin:0;font-size:44px;line-height:1.08;pointer-events:none}
-#note{position:absolute;left:32px;top:136px;max-width:300px;font-size:13px;line-height:1.7;opacity:.75;pointer-events:none}
+h1{position:absolute;left:32px;top:24px;margin:0;font:400 52px/1.1 'Abril Fatface',serif;pointer-events:none}
+h1 span{display:block;font:400 1.1em/1.2 Satisfy,cursive;color:#FFC857}
+#note{position:absolute;left:32px;top:168px;max-width:300px;font-size:13px;line-height:1.7;opacity:.75;pointer-events:none}
 #tip{position:absolute;right:32px;top:28px;text-align:right;font-size:13px;line-height:1.7;pointer-events:none}
-#tip b{display:block;font-size:28px;font-weight:500}
+#tip b{display:block;font:400 32px 'Abril Fatface',serif}
 nav{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 button{font:500 13px Sora,sans-serif;color:#EEF0FA;background:#ffffff10;border:1px solid #ffffff30;border-radius:99px;padding:10px 18px;cursor:pointer}
 button[aria-pressed=true]{background:#EEF0FA;color:#0A1024}
 .l{position:absolute;transform:translateX(-50%);font-size:12px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 8px #000}
-@media(max-width:700px){h1{font-size:26px}#note{display:none}#tip{top:96px;left:32px;right:auto;text-align:left}}
+@media(max-width:700px){h1{font-size:28px}#note{display:none}#tip{top:96px;left:32px;right:auto;text-align:left}}
 </style>
-<div id="s"><h1>Who really<br>pays off?</h1><div id="note"></div><div id="tip"></div><nav></nav></div>
+<div id="s"><h1>Who really<span>pays off?</span></h1><div id="note"></div><div id="tip"></div><nav></nav></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const D=__DATA__,el=document.getElementById('s'),N=D.length;

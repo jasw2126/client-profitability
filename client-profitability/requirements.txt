@@ -1,8 +1,0 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-openpyxl
-streamlit>=1.69.0
-altair
-plotly

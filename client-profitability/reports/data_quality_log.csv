@@ -1,0 +1,7 @@
+issue,rows_affected,action
+Duplicate transaction IDs,879,Removed
+Negative amounts (sign error),219,Converted to absolute value
+Missing channel,2199,Filled 'Unknown'
+Missing industry,24,Filled 'Unknown'
+Inconsistent industry casing,60,Title-cased
+Missing credit rating,36,Filled 'NR' (not rated)

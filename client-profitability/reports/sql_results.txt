@@ -1,0 +1,111 @@
+--- Q1 Portfolio by value tier (last 12 months)
+  value_tier  | clients | revenue_musd | cost_musd | profit_musd 
+--------------+---------+--------------+-----------+-------------
+ High Value   |     240 |        27.49 |      7.33 |       20.16
+ Mid Value    |     426 |         9.74 |      5.34 |        4.40
+ Low Value    |     138 |         1.69 |      1.53 |        0.16
+ Unprofitable |     396 |         3.53 |      4.77 |       -1.24
+(4 rows)
+
+--- Q2 Profit concentration by decile
+ decile | profit_musd | cumulative_pct 
+--------+-------------+----------------
+      1 |       15.93 |           67.9
+      2 |        4.23 |           85.9
+      3 |        2.15 |           95.1
+      4 |        1.30 |          100.6
+      5 |        0.72 |          103.7
+      6 |        0.32 |          105.0
+      7 |        0.05 |          105.3
+      8 |       -0.16 |          104.6
+      9 |       -0.38 |          103.0
+     10 |       -0.70 |          100.0
+(10 rows)
+
+--- Q3 Industry ranking by margin
+   industry    | clients | profit_musd | margin_pct | margin_rank 
+---------------+---------+-------------+------------+-------------
+ Retail        |     172 |        4.43 |       61.2 |           1
+ Healthcare    |     145 |        2.99 |       56.4 |           2
+ Energy        |     150 |        3.22 |       56.0 |           3
+ Pharma        |     162 |        3.16 |       55.9 |           4
+ Manufacturing |     141 |        2.86 |       55.2 |           5
+ Technology    |     149 |        2.87 |       54.7 |           6
+ Logistics     |     140 |        1.95 |       49.8 |           7
+ Automotive    |     117 |        1.78 |       49.1 |           8
+ Unknown       |      24 |        0.21 |       39.2 |           9
+(9 rows)
+
+--- Q4 Monthly revenue, MoM growth and 3-month average
+ revenue_month | revenue_musd | mom_pct | rolling_3m_musd 
+---------------+--------------+---------+-----------------
+ 2026-11-01    |         3.48 |   -0.57 |            3.49
+ 2026-10-01    |         3.49 |   -0.11 |            3.50
+ 2026-09-01    |         3.50 |   -0.04 |            3.51
+ 2026-08-01    |         3.50 |   -0.55 |            3.53
+ 2026-07-01    |         3.52 |   -1.09 |            3.55
+ 2026-06-01    |         3.56 |   -0.03 |            3.55
+ 2026-05-01    |         3.56 |    1.18 |            3.55
+ 2026-04-01    |         3.52 |   -1.73 |            3.56
+ 2026-03-01    |         3.58 |   -0.09 |            3.58
+ 2026-02-01    |         3.58 |   -0.20 |            3.58
+ 2026-01-01    |         3.59 |    0.90 |            3.59
+ 2025-12-01    |         3.56 |   -1.96 |            3.60
+(12 rows)
+
+--- Q5 Retention watchlist: revenue down 30%+ (latest 6 months vs previous 6)
+ client_id | relationship_manager | prior_6m | recent_6m | change_pct 
+-----------+----------------------+----------+-----------+------------
+ C00321    | RM07                 |    20475 |     10156 |      -50.4
+ C00191    | RM05                 |    24540 |     16511 |      -32.7
+ C00591    | RM23                 |    14614 |      7737 |      -47.1
+ C00883    | RM17                 |    21373 |     14728 |      -31.1
+ C01074    | RM01                 |    14223 |      7768 |      -45.4
+ C00613    | RM25                 |    19334 |     13342 |      -31.0
+ C00916    | RM29                 |    12765 |      6881 |      -46.1
+ C00521    | RM13                 |    16777 |     11125 |      -33.7
+ C00132    | RM08                 |    11137 |      5907 |      -47.0
+ C01131    | RM23                 |    13404 |      8186 |      -38.9
+ C00955    | RM24                 |    15614 |     10420 |      -33.3
+ C00414    | RM03                 |    16407 |     11294 |      -31.2
+ C00280    | RM05                 |    12728 |      7759 |      -39.0
+ C00876    | RM12                 |    12631 |      7826 |      -38.0
+ C00599    | RM16                 |    15219 |     10554 |      -30.6
+(15 rows)
+
+--- Q6 Cost-to-serve drivers for unprofitable clients
+        cost_type        | cost_musd | share_pct 
+-------------------------+-----------+-----------
+ Relationship Management |      2.44 |      51.3
+ Client Support          |      1.57 |      32.9
+ Compliance and KYC      |      0.56 |      11.8
+ Transaction Processing  |      0.19 |       4.0
+(4 rows)
+
+--- Q7 Failed or reversed payments by channel
+    channel    | txns  | exception_pct 
+---------------+-------+---------------
+ Unknown       |  2199 |          4.68
+ Online Portal | 76225 |          4.06
+ API           | 86913 |          4.04
+ SWIFT         | 43672 |          4.03
+ Branch        | 10965 |          3.94
+(5 rows)
+
+--- Q8 Top 3 clients by profit in each region
+    region     | client_id | profit | rn 
+---------------+-----------+--------+----
+ Asia Pacific  | C00085    | 421311 |  1
+ Asia Pacific  | C00125    | 376722 |  2
+ Asia Pacific  | C00511    | 318351 |  3
+ EMEA          | C00455    | 332559 |  1
+ EMEA          | C00821    | 325750 |  2
+ EMEA          | C00620    | 248432 |  3
+ Latin America | C00136    | 181676 |  1
+ Latin America | C01041    | 176637 |  2
+ Latin America | C00636    | 166839 |  3
+ North America | C00732    | 492046 |  1
+ North America | C00725    | 315175 |  2
+ North America | C00741    | 283948 |  3
+(12 rows)
+
